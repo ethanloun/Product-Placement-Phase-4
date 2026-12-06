@@ -42,12 +42,3 @@ To score another compatible CSV after training:
 ```bash
 python -m src.predict --model-path outputs/product_placement_mlp.joblib --data-path data/raw/retail_store_inventory.csv --output-path outputs/predictions.csv
 ```
-
-## Reproducibility notes
-
-- Random seeds are fixed at 42.
-- Preprocessing is fitted inside the saved scikit-learn pipeline.
-- Categorical levels use one-hot encoding with unknown-category handling.
-- Numeric missing values use median imputation fitted on training data.
-- The test period is later than the training and validation periods.
-- The Kaggle retail data are synthetic, so the opportunity score is decision support rather than a guarantee of business success.
